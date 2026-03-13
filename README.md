@@ -146,7 +146,7 @@ partial failure. some writes from the batch hit the store, some didnt, and we do
 
 the new write at +200ms is fine though. `SynchronizedRef.updateEffect` releases the lock once the flush effect completes (even on failure), so the new write gets enqueued and processed normally. its not blocked. but it might depend on data from the crashed batch that never made it.
 
-### (2) what would the interface need to express?
+### (2) what would the interface need to express to recover safely?
 
 two things:
 
