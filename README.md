@@ -30,6 +30,23 @@ batch size, flush window, and retries are also configurable via env:
 MAX_BATCH_SIZE=10 BATCH_WINDOW_MS=200 MAX_RETRIES=5 WORKFLOW_PROVIDER=temporal pnpm demo
 ```
 
+### run with each provider
+
+**InMemory** (default):
+```bash
+WORKFLOW_PROVIDER=memory pnpm demo
+```
+
+**Temporal**:
+```bash
+WORKFLOW_PROVIDER=temporal pnpm demo
+```
+
+**Cloudflare**:
+```bash
+WORKFLOW_PROVIDER=cloudflare pnpm demo
+```
+
 ## whats in here
 
 ```
