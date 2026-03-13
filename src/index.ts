@@ -44,13 +44,16 @@ const mainProgram = Effect.gen(function* () {
     yield* Effect.log(`user-A: all 5 writes enqueued`)
 
     // Test 2: Cross-user parallelism
-    // Fire writes for user-B and user-C simultaneously — must not block each other
-    yield* Effect.log(`\n--- Test 2: Cross-user parallelism (user-B & user-C) ---`)
-    yield* Effect.all([
-        provider.enqueue({ userId: "user-B", payload: { msg: "hello from B" }, timestamp: Date.now() }),
-        provider.enqueue({ userId: "user-C", payload: { msg: "hello from C" }, timestamp: Date.now() }),
-    ], { concurrency: "unbounded" })
-    yield* Effect.log(`user-B and user-C: writes enqueued concurrently`)
+    // Fire 5 writes each for user-B and user-C simultaneously — must not block each other
+    yield* Effect.log(`\n--- Test 2: Cross-user parallelism (user-B & user-C, 5 writes each) ---`)
+    const userBWrites = Array.from({ length: 5 }, (_, i) =>
+        provider.enqueue({ userId: "user-B", payload: { msg: `B-write-${i + 1}` }, timestamp: Date.now() })
+    )
+    const userCWrites = Array.from({ length: 5 }, (_, i) =>
+        provider.enqueue({ userId: "user-C", payload: { msg: `C-write-${i + 1}` }, timestamp: Date.now() })
+    )
+    yield* Effect.all([...userBWrites, ...userCWrites], { concurrency: "unbounded" })
+    yield* Effect.log(`user-B and user-C: 5 writes each enqueued concurrently`)
 
     // Test 3: Depth-based batching
     // Fire 10 writes for user-D with batchSize=5 — should see 2 flushes

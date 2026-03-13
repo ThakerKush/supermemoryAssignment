@@ -1,4 +1,4 @@
-import { Layer, Effect, Duration, Scope } from "effect"
+import { Layer, Effect, Duration } from "effect"
 import { WorkflowProvider } from "../core/workflowProviders.js"
 import { type WriteOp, type FlushResult, WorkflowError } from "../core/types.js"
 import { makeWriteQueue } from "../core/writeQueue.js"

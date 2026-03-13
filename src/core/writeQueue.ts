@@ -5,7 +5,7 @@ import {
     Schedule,
     Fiber,
     Duration,
-    Scope,
+    type Scope,
 } from "effect"
 import {
     type WriteOp,
