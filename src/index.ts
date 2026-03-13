@@ -1,13 +1,12 @@
-import { Effect, Layer, Console } from "effect"
+import { Effect } from "effect"
 import { WorkflowProvider } from "./core/workflowProviders.js"
 import { InMemoryLayer } from "./providers/inMemoryProvider.js"
 import { TemporalLayer } from "./providers/TemporalProvider.js"
 import { CloudflareLayer } from "./providers/cloudflareProvider.js"
-import { type WriteOp } from "./core/types.js"
 
 // --- Pick provider from env ---
 
-const getProviderLayer = (): Layer.Layer<WorkflowProvider> => {
+const getProviderLayer = () => {
     const provider = process.env.WORKFLOW_PROVIDER ?? "memory"
 
     switch (provider) {
