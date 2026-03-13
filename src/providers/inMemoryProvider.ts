@@ -2,6 +2,7 @@ import { Layer, Effect, Duration, Scope } from "effect"
 import { WorkflowProvider } from "../core/workflowProviders.js"
 import { type WriteOp, type FlushResult, WorkflowError } from "../core/types.js"
 import { makeWriteQueue } from "../core/writeQueue.js"
+import { readBatchConfig } from "../core/config.js"
 
 // The InMemory flush — just logs and simulates a delay
 // No durability, no external state — crash = everything gone
@@ -28,8 +29,8 @@ const inMemoryFlush = (
 
 export const InMemoryLayer = Layer.scoped(
     WorkflowProvider,
-    makeWriteQueue(
-        { maxBatchSize: 5, batchWindowMs: 100, maxRetries: 3 },
-        inMemoryFlush
-    )
+    Effect.gen(function* () {
+        const config = yield* readBatchConfig
+        return yield* makeWriteQueue(config, inMemoryFlush)
+    })
 )

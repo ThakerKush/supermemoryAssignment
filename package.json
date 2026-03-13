@@ -5,7 +5,13 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "demo": "npx tsx src/index.ts",
+    "demo:memory": "WORKFLOW_PROVIDER=memory MAX_BATCH_SIZE=5 BATCH_WINDOW_MS=100 MAX_RETRIES=3 npx tsx src/index.ts",
+    "demo:temporal": "WORKFLOW_PROVIDER=temporal MAX_BATCH_SIZE=5 BATCH_WINDOW_MS=100 MAX_RETRIES=3 npx tsx src/index.ts",
+    "demo:cloudflare": "WORKFLOW_PROVIDER=cloudflare MAX_BATCH_SIZE=5 BATCH_WINDOW_MS=100 MAX_RETRIES=3 npx tsx src/index.ts",
+    "demo:all": "pnpm demo:memory && pnpm demo:temporal && pnpm demo:cloudflare",
+    "load-test": "MAX_BATCH_SIZE=5 BATCH_WINDOW_MS=100 MAX_RETRIES=3 npx tsx src/demo/load-test.ts"
   },
   "keywords": [],
   "author": "",
