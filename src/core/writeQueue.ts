@@ -108,8 +108,6 @@ export const makeWriteQueue = (
                 return queue.length
             })
 
-        const retry = (op: WriteOp, attempts: number): Effect.Effect<void, WorkflowError> =>
-            enqueue(op)
 
         const getDeadLetters = (): Effect.Effect<ReadonlyArray<DeadLetter>> =>
             Ref.get(deadLettersRef)
@@ -152,7 +150,6 @@ export const makeWriteQueue = (
             enqueue,
             flush: flushFn,
             queueDepth,
-            retry,
             getDeadLetters,
             shutdown,
         } satisfies WorkflowProviderService
